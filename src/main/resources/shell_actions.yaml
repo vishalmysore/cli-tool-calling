@@ -1,0 +1,55 @@
+groups:
+  - name: CRM Actions
+    description: Customer Relationship Management CLI commands for managing leads and opportunities
+    scripts:
+      - scriptName: "C:/work/clitoolcalling/cli/crm_leads.cmd"
+        actionName: listCrmLeads
+        parameters: ""
+        description: List all open sales leads in the CRM system
+
+      - scriptName: "C:/work/clitoolcalling/cli/crm_add_lead.cmd"
+        actionName: addCrmLead
+        parameters: leadName,company
+        description: Add a new sales lead to the CRM system with the prospect name and company
+
+  - name: Invoice Actions
+    description: Invoice management CLI commands for billing and accounts receivable
+    scripts:
+      - scriptName: "C:/work/clitoolcalling/cli/invoice_overdue.cmd"
+        actionName: listOverdueInvoices
+        parameters: ""
+        description: List all overdue invoices that are past their due date and unpaid
+
+      - scriptName: "C:/work/clitoolcalling/cli/invoice_generate.cmd"
+        actionName: generateInvoice
+        parameters: customerName,amount
+        description: Generate a new invoice for a customer with specified amount in USD
+
+  - name: Policy Actions
+    description: Company policy search and retrieval CLI commands
+    scripts:
+      - scriptName: "C:/work/clitoolcalling/cli/policy_search.cmd"
+        actionName: searchPolicy
+        parameters: keyword
+        description: Search company policy database by keyword or topic
+
+  - name: HR Actions
+    description: Human Resources management CLI commands for employee records
+    scripts:
+      - scriptName: "C:/work/clitoolcalling/cli/hr_employees.cmd"
+        actionName: listEmployees
+        parameters: ""
+        description: List all current employees in the HR system
+
+      - scriptName: "C:/work/clitoolcalling/cli/hr_onboard.cmd"
+        actionName: onboardEmployee
+        parameters: employeeName,department
+        description: Onboard a new employee into the HR system with their name and department
+
+  - name: Report Actions
+    description: Business reporting and analytics CLI commands
+    scripts:
+      - scriptName: "C:/work/clitoolcalling/cli/report_summary.cmd"
+        actionName: generateSummaryReport
+        parameters: period
+        description: Generate, create or show a high-level business summary report for a given time period such as Q1, monthly, weekly, today or annual. Use this when the user asks for business summaries or reports.

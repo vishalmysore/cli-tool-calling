@@ -1,0 +1,167 @@
+{
+    "description": "CLI Agent Skill Registry — loaded at startup by CliSkillLoader. Each skill maps a natural-language intent to a concrete CLI command. The LLM uses these skill descriptions to choose which tool to run.",
+    "skills": [
+        {
+            "id": "crm_list_leads",
+            "name": "List CRM Leads",
+            "description": "List all open sales leads currently tracked in the CRM system. Use this when the user wants to see, view, or show current leads, prospects, or sales opportunities.",
+            "command": "crm leads",
+            "script": "crm_leads.cmd",
+            "parameters": [],
+            "examples": [
+                "show me all leads",
+                "list current leads",
+                "what leads do we have",
+                "display CRM leads"
+            ],
+            "outputFormat": "TABLE"
+        },
+        {
+            "id": "crm_add_lead",
+            "name": "Add CRM Lead",
+            "description": "Add a new sales lead to the CRM system. Requires the prospect's name and their company name. Use when the user wants to add, register, or create a new lead or prospect.",
+            "command": "crm add-lead",
+            "script": "crm_add_lead.cmd",
+            "parameters": [
+                {
+                    "name": "leadName",
+                    "type": "string",
+                    "description": "Full name of the lead/prospect"
+                },
+                {
+                    "name": "company",
+                    "type": "string",
+                    "description": "Company or organization the lead belongs to"
+                }
+            ],
+            "examples": [
+                "add a new lead John Smith from Acme Corp",
+                "register prospect Maria Gonzalez at TechStart",
+                "create lead for Bob Chen at Innovate Inc"
+            ],
+            "outputFormat": "TEXT"
+        },
+        {
+            "id": "invoice_list_overdue",
+            "name": "List Overdue Invoices",
+            "description": "Display all invoices that are past their due date and have not been paid. Use when the user asks about unpaid, overdue, or late invoices.",
+            "command": "invoice overdue",
+            "script": "invoice_overdue.cmd",
+            "parameters": [],
+            "examples": [
+                "show overdue invoices",
+                "list unpaid invoices",
+                "which invoices are late",
+                "what invoices are past due"
+            ],
+            "outputFormat": "TABLE"
+        },
+        {
+            "id": "invoice_generate",
+            "name": "Generate Invoice",
+            "description": "Generate a new invoice for a customer. Requires the customer name and the invoice amount. Use when the user wants to create, generate, or issue an invoice.",
+            "command": "invoice generate",
+            "script": "invoice_generate.cmd",
+            "parameters": [
+                {
+                    "name": "customerName",
+                    "type": "string",
+                    "description": "Name of the customer to invoice"
+                },
+                {
+                    "name": "amount",
+                    "type": "double",
+                    "description": "Total invoice amount in USD"
+                }
+            ],
+            "examples": [
+                "generate invoice for Acme Corp for 5000 dollars",
+                "create invoice for John Smith amount 1200",
+                "issue a bill to TechStart for 8500"
+            ],
+            "outputFormat": "TEXT"
+        },
+        {
+            "id": "policy_search",
+            "name": "Search Company Policy",
+            "description": "Search the internal company policy database for relevant policies. Use when the user asks about company rules, policies, guidelines, or procedures.",
+            "command": "policy search",
+            "script": "policy_search.cmd",
+            "parameters": [
+                {
+                    "name": "keyword",
+                    "type": "string",
+                    "description": "Topic or keyword to search in the policy database"
+                }
+            ],
+            "examples": [
+                "search policies about refund",
+                "find policy on remote work",
+                "look up expense reimbursement policy",
+                "what is the policy on travel?"
+            ],
+            "outputFormat": "TEXT"
+        },
+        {
+            "id": "hr_list_employees",
+            "name": "List Employees",
+            "description": "List all current employees in the HR system. Use when the user wants to see employee records, headcount, or staff directory.",
+            "command": "hr employees",
+            "script": "hr_employees.cmd",
+            "parameters": [],
+            "examples": [
+                "show all employees",
+                "list staff members",
+                "who are our employees",
+                "show headcount"
+            ],
+            "outputFormat": "TABLE"
+        },
+        {
+            "id": "hr_onboard_employee",
+            "name": "Onboard New Employee",
+            "description": "Register a new employee in the HR system. Requires the employee's full name and their department. Use when a new hire joins and needs to be added to the system.",
+            "command": "hr onboard",
+            "script": "hr_onboard.cmd",
+            "parameters": [
+                {
+                    "name": "employeeName",
+                    "type": "string",
+                    "description": "Full name of the new employee"
+                },
+                {
+                    "name": "department",
+                    "type": "string",
+                    "description": "Department the employee is joining"
+                }
+            ],
+            "examples": [
+                "onboard new employee Sarah Lee in Engineering",
+                "add new hire Tom Davis to Marketing",
+                "register Alice Wong joining Sales today"
+            ],
+            "outputFormat": "TEXT"
+        },
+        {
+            "id": "report_generate_summary",
+            "name": "Generate Summary Report",
+            "description": "Generate a high-level business summary report for a given time period. Use when the user wants a summary, overview, or report of business performance.",
+            "command": "report summary",
+            "script": "report_summary.cmd",
+            "parameters": [
+                {
+                    "name": "period",
+                    "type": "string",
+                    "description": "Time period for the report e.g. Q1, monthly, weekly, today"
+                }
+            ],
+            "examples": [
+                "generate summary report for Q1",
+                "create weekly business report",
+                "show me the monthly overview",
+                "generate today's summary"
+            ],
+            "outputFormat": "TEXT"
+        }
+    ]
+}
